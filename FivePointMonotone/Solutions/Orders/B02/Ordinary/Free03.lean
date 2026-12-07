@@ -25,4 +25,8 @@ theorem free03 : Part false batch03Witnesses 2 786 := by
   simp only [List.forall_mem_cons,List.not_mem_nil,false_implies,implies_true,and_true]
   exact ⟨free03_0, free03_2⟩
 
+theorem free03_first : PositiveResidual batch03Witnesses[0]! := free03_0
+
+theorem free03_second : PositiveResidual batch03Witnesses[2]! := free03_2
+
 end FivePointMonotone.Solutions.Orders.Batches.Ordinary

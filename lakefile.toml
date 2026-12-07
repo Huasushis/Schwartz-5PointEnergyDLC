@@ -14,3 +14,6 @@ name = "FivePointMonotone"
 name = "replay"
 root = "ReplayMain"
 
+
+[[lean_lib]]
+name = "Bench"

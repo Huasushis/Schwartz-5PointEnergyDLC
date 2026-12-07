@@ -1,0 +1,100 @@
+name: B02 full kernel acceptance
+
+on:
+  push:
+    branches:
+      - verify/b02-existing-assembly
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b02-full-kernel-acceptance
+  cancel-in-progress: false
+
+jobs:
+  packets:
+    name: Prove all three-factor residuals in packet ${{ matrix.packet }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        packet: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]
+    env:
+      PACKET: ${{ matrix.packet }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - name: Check original certificate bytes
+        run: python3 scripts/verify_task.py --input-integrity
+      - name: Reuse the proved nongeometric cases and build the geometric proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake build "+FivePointMonotone.Solutions.Orders.B02.Plain.Batch$PACKET"
+          for file in FivePointMonotone/Solutions/Orders/B02/Complete/P"$PACKET"G*.lean; do
+            module="$(printf '%s' "$file" | sed 's/\.lean$//; s,/,.,g')"
+            lake build "+$module"
+          done
+          lake build "+FivePointMonotone.Solutions.Orders.B02.Complete.P$PACKET"
+      - name: Archive the verified packet and its project dependencies
+        run: tar -C .lake/build/lib -czf "packet-$PACKET.tgz" lean
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b02-packet-${{ matrix.packet }}
+          path: packet-${{ matrix.packet }}.tgz
+          retention-days: 3
+
+  accepted-two-factor:
+    name: Build the existing B02 acceptance interface dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - run: lake build +FivePointMonotone.Solutions.Orders.B02.TwoChecks +FivePointMonotone.Verification.TaskAudit
+      - run: tar -C .lake/build/lib -czf two-factor.tgz lean
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b02-two-factor
+          path: two-factor.tgz
+          retention-days: 3
+
+  full:
+    name: Audit the complete unconditional B02 theorem
+    needs: [packets, accepted-two-factor]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: b02-*
+          path: .lake/b02-artifacts
+          merge-multiple: true
+      - name: Assemble the kernel-checked packet outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib
+          for file in .lake/b02-artifacts/*.tgz; do
+            tar -xzf "$file" -C .lake/build/lib
+          done
+          lake env lean -o .lake/build/lib/lean/FivePointMonotone/Solutions/Orders/B02/Complete/All.olean FivePointMonotone/Solutions/Orders/B02/Complete/All.lean
+          lake env lean -o .lake/build/lib/lean/FivePointMonotone/Solutions/Orders/B02.olean FivePointMonotone/Solutions/Orders/B02.lean
+          lake env lean FivePointMonotone/Verification/B02Full.lean

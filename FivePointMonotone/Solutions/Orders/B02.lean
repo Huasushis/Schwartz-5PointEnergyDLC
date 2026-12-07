@@ -1,5 +1,7 @@
 import FivePointMonotone.Solutions.Orders.B02.TwoChecks
 
+import FivePointMonotone.Solutions.Orders.B02.Complete.All
+
 namespace FivePointMonotone.Solutions.Orders
 
 open OrderCertificate
@@ -47,5 +49,8 @@ theorem b02_three : AllBatchesAccepted ↔ ThreeFactorResiduals :=
 
 theorem b02_conditional (arithmetic : ThreeFactorResiduals) : AllBatchesAccepted :=
   b02_three.mpr arithmetic
+
+theorem b02 : AllBatchesAccepted :=
+  b02_from_packets b02_conditional B02.Complete.packets
 
 end FivePointMonotone.Solutions.Orders
