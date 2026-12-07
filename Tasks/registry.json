@@ -767,14 +767,12 @@
         "R30",
         "R31"
       ],
-      "status": "claimed",
+      "status": "complete",
       "solution": "FivePointMonotone/Solutions/Riesz/RZ9.lean",
       "solutionModule": "FivePointMonotone.Solutions.Riesz.RZ9",
       "delivery": "FivePointMonotone.Solutions.Riesz.rz9",
       "issue": 22,
       "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/22",
-      "claimedBy": "Fenyutanchan",
-      "claimUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/22#issuecomment-7463968057",
       "conditional": {
         "delivery": "FivePointMonotone.Solutions.Riesz.rz9_of",
         "requires": [
@@ -1494,7 +1492,7 @@
         "N08",
         "N09"
       ],
-      "status": "claimed",
+      "status": "conditional",
       "solution": "FivePointMonotone/Solutions/Orders/B02.lean",
       "solutionModule": "FivePointMonotone.Solutions.Orders.B02",
       "delivery": "FivePointMonotone.Solutions.Orders.b02",
