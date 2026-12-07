@@ -1508,7 +1508,17 @@
       "issue": 53,
       "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53",
       "claimedBy": "dtq1997",
-      "claimUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53#issuecomment-7466898315"
+      "claimUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53#issuecomment-7466898315",
+      "conditional": {
+        "delivery": "FivePointMonotone.Solutions.Orders.b02_conditional",
+        "requires": [],
+        "premises": [
+          "FivePointMonotone.OrderCertificate.ThreeFactorResiduals"
+        ],
+        "modules": [
+          "FivePointMonotone.TaskStatements.Coverage"
+        ]
+      }
     },
     {
       "id": "B03",
