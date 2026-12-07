@@ -2,6 +2,10 @@ import FivePointMonotone.TaskStatements.Main
 import FivePointMonotone.Solutions.Foundation.F1
 import FivePointMonotone.Solutions.Foundation.F9
 import Mathlib.LinearAlgebra.Matrix.DotProduct
+import FivePointMonotone.Solutions.Foundation.F3
+import FivePointMonotone.Solutions.Foundation.F4
+import FivePointMonotone.Solutions.Foundation.F13
+import FivePointMonotone.Solutions.Main.M3
 
 namespace FivePointMonotone.Solutions.Main
 open FivePointMonotone.Main FivePointMonotone.Foundation
@@ -128,6 +132,9 @@ theorem m1_of (low : LowMomentBounds) (five : FifthMomentBound) (six : SixthMome
   · exact low.fourth
   · exact five
   · exact six
+
+theorem m1 : FiniteIntervalClassification :=
+  m1_of f3 f4 f13 m3
 
 end
 end FivePointMonotone.Solutions.Main

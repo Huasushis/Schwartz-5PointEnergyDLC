@@ -4,6 +4,10 @@ import FivePointMonotone.TaskStatements.Coverage
 import FivePointMonotone.Solutions.Orders.B05
 import FivePointMonotone.Solutions.Orders.B07
 import FivePointMonotone.Solutions.Geometry.G12
+import FivePointMonotone.Solutions.Orders.B03
+import FivePointMonotone.Solutions.Orders.B04
+import FivePointMonotone.Solutions.Orders.B06
+import FivePointMonotone.Solutions.Orders.B08
 
 namespace FivePointMonotone.Solutions.Main
 open FivePointMonotone.Main FivePointMonotone.Foundation FivePointMonotone.Geometry
@@ -167,6 +171,10 @@ The Gram comparison is internal to the proof and changes no input. -/
 theorem m3_conditional (geo : GeometricAdmissibility) (two : TwoFactorLift)
     (coverage : CoverageComplete) (three : ThreeFactorLift) : HighMinimumReduction :=
   Reduction.fromClaims geo two three Orders.b07 (Reduction.covered coverage)
+
+/-- The high-order reduction with the four registered dependencies supplied. -/
+theorem m3 : HighMinimumReduction :=
+  m3_conditional Orders.b03 Orders.b04 Orders.b06 Orders.b08
 
 end
 end FivePointMonotone.Solutions.Main

@@ -1677,7 +1677,7 @@
         "N09",
         "N10"
       ],
-      "status": "conditional",
+      "status": "complete",
       "solution": "FivePointMonotone/Solutions/Orders/B06.lean",
       "solutionModule": "FivePointMonotone.Solutions.Orders.B06",
       "delivery": "FivePointMonotone.Solutions.Orders.b06",
@@ -1720,7 +1720,7 @@
       "sources": [
         "N10"
       ],
-      "status": "conditional",
+      "status": "complete",
       "solution": "FivePointMonotone/Solutions/Main/M1.lean",
       "solutionModule": "FivePointMonotone.Solutions.Main.M1",
       "delivery": "FivePointMonotone.Solutions.Main.m1",
@@ -1762,7 +1762,7 @@
       "sources": [
         "N10"
       ],
-      "status": "conditional",
+      "status": "complete",
       "solution": "FivePointMonotone/Solutions/Main/M2.lean",
       "solutionModule": "FivePointMonotone.Solutions.Main.M2",
       "delivery": "FivePointMonotone.Solutions.Main.m2",
@@ -1808,7 +1808,7 @@
       "sources": [
         "N10"
       ],
-      "status": "conditional",
+      "status": "complete",
       "solution": "FivePointMonotone/Solutions/Main/M3.lean",
       "solutionModule": "FivePointMonotone.Solutions.Main.M3",
       "delivery": "FivePointMonotone.Solutions.Main.m3",

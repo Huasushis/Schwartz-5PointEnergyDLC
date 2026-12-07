@@ -5,7 +5,7 @@ namespace FivePointMonotone.Solutions.Foundation.LowGram
 open Lean Elab Command
 open FivePointMonotone.Foundation GramChunk GramWitness GramOrbitCheck GramProduct
 
-def squareArgument : GramOrbitCheck.Expr → GramOrbitCheck.Expr
+private def f3SquareArgument : GramOrbitCheck.Expr → GramOrbitCheck.Expr
   | .mul _ (.pow p _) => p
   | _ => .num 0
 
@@ -26,7 +26,7 @@ elab "gram_square_row " out:ident " from " row:ident : command => do
   let prod := suffix "_prod"
   let prodSpec := suffix "_prod_spec"
   let spec := suffix "_spec"
-  elabCommand (← `(private def $lin : GramOrbitCheck.Expr := squareArgument (rowPoly $row)))
+  elabCommand (← `(private def $lin : GramOrbitCheck.Expr := f3SquareArgument (rowPoly $row)))
   elabCommand (← `(private def $base : Poly := eval% toPoly $lin))
   elabCommand (← `(private theorem $baseSpec : toPoly $lin = $base := poly_eq_of_k _ _ (by decide +kernel)))
   elabCommand (← `(gram_product $prod from $base times $base width 64))

@@ -1,5 +1,5 @@
 window.MONOTONE_PROGRESS = {
-  "stamp": "2026-12-07T20:12+08:00",
+  "stamp": "2026-12-07T23:06+08:00",
   "groups": [
     {
       "id": "F",
@@ -934,7 +934,7 @@ window.MONOTONE_PROGRESS = {
         "B01",
         "B02"
       ],
-      "status": "conditional",
+      "status": "complete",
       "issue": 59,
       "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/59",
       "claimedBy": "qq290637843",
@@ -956,7 +956,7 @@ window.MONOTONE_PROGRESS = {
         "F-9",
         "M-3"
       ],
-      "status": "conditional",
+      "status": "complete",
       "issue": 60,
       "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/60",
       "claimedBy": "dtq1997",
@@ -973,7 +973,7 @@ window.MONOTONE_PROGRESS = {
         "F-10",
         "M-3"
       ],
-      "status": "conditional",
+      "status": "complete",
       "issue": 61,
       "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/61",
       "claimedBy": "dtq1997",
@@ -1001,7 +1001,7 @@ window.MONOTONE_PROGRESS = {
         "B07",
         "B08"
       ],
-      "status": "conditional",
+      "status": "complete",
       "issue": 62,
       "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/62",
       "claimedBy": "dtq1997",
@@ -1025,14 +1025,14 @@ window.MONOTONE_PROGRESS = {
     },
     {
       "login": "dtq1997",
-      "leanLines": 25577,
+      "leanLines": 25595,
       "isHost": false,
       "profileUrl": "https://github.com/dtq1997",
       "avatarUrl": "https://avatars.githubusercontent.com/u/33800880?v=4"
     },
     {
       "login": "qq290637843",
-      "leanLines": 37282,
+      "leanLines": 37287,
       "isHost": false,
       "profileUrl": "https://github.com/qq290637843",
       "avatarUrl": "https://avatars.githubusercontent.com/u/52362189?v=4"

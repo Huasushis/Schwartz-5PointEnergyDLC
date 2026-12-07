@@ -1,4 +1,6 @@
 import FivePointMonotone.TaskStatements.Coverage
+import FivePointMonotone.Solutions.Orders.B01
+import FivePointMonotone.Solutions.Orders.B02
 
 namespace FivePointMonotone.Solutions.Orders
 
@@ -231,5 +233,8 @@ theorem b06_conditional (h_idx : EnumerationComplete) (h_batches : AllBatchesAcc
   obtain ⟨ws, hws, w, hw, c, hc, hcr⟩ := every_candidate_claimed q hq_mem
   obtain ⟨happ, hchk⟩ := accepted_witnesses h_batches ws hws w hw
   exact ⟨ws, hws, w, hw, happ, hchk, c, hc, hcr⟩
+
+/-- The registered coverage theorem with both certificate results supplied. -/
+theorem b06 : CoverageComplete := b06_conditional b01 b02
 
 end FivePointMonotone.Solutions.Orders

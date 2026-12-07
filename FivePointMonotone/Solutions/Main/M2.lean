@@ -1,5 +1,6 @@
 import FivePointMonotone.TaskStatements.Main
 import FivePointMonotone.Solutions.Foundation.F10
+import FivePointMonotone.Solutions.Main.M3
 
 namespace FivePointMonotone.Solutions.Main
 open FivePointMonotone.Main FivePointMonotone.Foundation
@@ -53,6 +54,8 @@ theorem m2_from_interval (finite : FiniteIntervalClassification) :
   obtain ⟨c,hc,hpos⟩ := f10.expansion V hv
   have branches := (finite V (Halfline.restrict hv)).2 c hc.2 hc.1
   exact branches.2.2.2 ⟨7,le_rfl,hpos 7 (by decide)⟩
+
+theorem m2 : PositiveHalfLineClassification := m2_of m3
 
 end
 end FivePointMonotone.Solutions.Main
