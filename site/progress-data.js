@@ -1,5 +1,5 @@
 window.MONOTONE_PROGRESS = {
-  "stamp": "2026-12-07T14:38+08:00",
+  "stamp": "2026-12-07T20:12+08:00",
   "groups": [
     {
       "id": "F",
@@ -832,7 +832,7 @@ window.MONOTONE_PROGRESS = {
       "module": "FivePointMonotone.TaskStatements.Coverage",
       "card": "Tasks/Orders/B02.md",
       "deps": [],
-      "status": "conditional",
+      "status": "complete",
       "numeric": {
         "witnesses": 1731,
         "claims": 15850
@@ -1011,7 +1011,7 @@ window.MONOTONE_PROGRESS = {
   "contributors": [
     {
       "login": "Phat-137",
-      "leanLines": 2082,
+      "leanLines": 2130,
       "isHost": true,
       "profileUrl": "https://github.com/Phat-137",
       "avatarUrl": "https://avatars.githubusercontent.com/u/59987735?v=4"
@@ -1025,7 +1025,7 @@ window.MONOTONE_PROGRESS = {
     },
     {
       "login": "dtq1997",
-      "leanLines": 17912,
+      "leanLines": 25577,
       "isHost": false,
       "profileUrl": "https://github.com/dtq1997",
       "avatarUrl": "https://avatars.githubusercontent.com/u/33800880?v=4"
@@ -1050,6 +1050,13 @@ window.MONOTONE_PROGRESS = {
       "isHost": false,
       "profileUrl": "https://github.com/txia36079-bot",
       "avatarUrl": "https://avatars.githubusercontent.com/u/363140730?v=4"
+    },
+    {
+      "login": "qxli2333",
+      "leanLines": 535,
+      "isHost": false,
+      "profileUrl": "https://github.com/qxli2333",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/96010869?v=4"
     }
   ],
   "sourceCount": 78

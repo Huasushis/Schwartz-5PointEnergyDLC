@@ -59,7 +59,7 @@
 | G-20 | [垂直平分大圆的两侧条件](Tasks/Geometry/G-20.md) | F-1, F-2, G-8 | 已验收 · [#50](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/50) |
 | G-21 | [正 Plücker 坐标与互补行列式](Tasks/Geometry/G-21.md) | 公共定义 | 已验收 · [#51](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/51) |
 | B01 | [完备枚举与规范弦序表](Tasks/Orders/B01.md) | 公共定义 | 已验收 · [#52](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/52) |
-| B02 | [全部固定弦序证书的接受定理](Tasks/Orders/B02.md) | 公共定义 | 条件证明已合并 · [#53](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53) · [@dtq1997](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53#issuecomment-7466898315) |
+| B02 | [全部固定弦序证书的接受定理](Tasks/Orders/B02.md) | 公共定义 | 已验收 · [#53](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53) · [完整定理核验](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/actions/runs/47774823120/job/146529459068) |
 | B03 | [族外极小者产生保留弦序](Tasks/Orders/B03.md) | F-1, F-2, F-8, G-10, G-12, G-13 | 已验收 · [#54](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/54) |
 | B04 | [二因子约束由真实构型满足](Tasks/Orders/B04.md) | F-1, F-4, F-5, F-13, G-11 | 已验收 · [#55](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/55) |
 | B07 | [弦序的距离与边力增量展开](Tasks/Orders/B07.md) | 公共定义 | 已验收 · [#56](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/56) |

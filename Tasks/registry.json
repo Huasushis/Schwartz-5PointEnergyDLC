@@ -1492,7 +1492,7 @@
         "N08",
         "N09"
       ],
-      "status": "conditional",
+      "status": "complete",
       "solution": "FivePointMonotone/Solutions/Orders/B02.lean",
       "solutionModule": "FivePointMonotone.Solutions.Orders.B02",
       "delivery": "FivePointMonotone.Solutions.Orders.b02",
