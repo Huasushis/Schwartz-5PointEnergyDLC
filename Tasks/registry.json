@@ -1475,14 +1475,12 @@
         "N02",
         "N03"
       ],
-      "status": "claimed",
+      "status": "complete",
       "solution": "FivePointMonotone/Solutions/Orders/B01.lean",
       "solutionModule": "FivePointMonotone.Solutions.Orders.B01",
       "delivery": "FivePointMonotone.Solutions.Orders.b01",
       "issue": 52,
-      "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/52",
-      "claimedBy": "dtq1997",
-      "claimUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/52#issuecomment-7466340056"
+      "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/52"
     },
     {
       "id": "B02",
@@ -1508,7 +1506,17 @@
       "issue": 53,
       "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53",
       "claimedBy": "dtq1997",
-      "claimUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53#issuecomment-7466898315"
+      "claimUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/53#issuecomment-7466898315",
+      "conditional": {
+        "delivery": "FivePointMonotone.Solutions.Orders.b02_conditional",
+        "requires": [],
+        "premises": [
+          "FivePointMonotone.OrderCertificate.ThreeFactorResiduals"
+        ],
+        "modules": [
+          "FivePointMonotone.TaskStatements.Coverage"
+        ]
+      }
     },
     {
       "id": "B03",
@@ -1671,7 +1679,7 @@
         "N09",
         "N10"
       ],
-      "status": "claimed",
+      "status": "conditional",
       "solution": "FivePointMonotone/Solutions/Orders/B06.lean",
       "solutionModule": "FivePointMonotone.Solutions.Orders.B06",
       "delivery": "FivePointMonotone.Solutions.Orders.b06",
