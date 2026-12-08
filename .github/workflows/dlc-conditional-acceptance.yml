@@ -1,0 +1,194 @@
+name: Audit independent DLC conditional proofs
+
+on:
+  push:
+    branches: [verify/dlc-conditional-modules]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dlc-conditional-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conditional:
+    name: Clean conditional audit (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: orders
+            tasks: B06 M-3
+          - group: riesz
+            tasks: RZ-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - name: Check transitive project imports
+        env:
+          TASKS: ${{ matrix.tasks }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import re
+
+          rows = json.loads(Path("Tasks/registry.json").read_text())["tasks"]
+          tasks = {row["id"]: row for row in rows}
+          pending = [tasks[task]["conditional"]["solutionModule"]
+                     for task in os.environ["TASKS"].split()]
+          visited = set()
+          banned = (
+              "FivePointMonotone.Solutions.Orders.B01",
+              "FivePointMonotone.Solutions.Orders.B02",
+              "FivePointMonotone.Solutions.Orders.B06",
+              "FivePointMonotone.Solutions.Riesz.RZ6",
+          )
+          while pending:
+              module = pending.pop()
+              if module in visited:
+                  continue
+              visited.add(module)
+              if module in banned or module.startswith(banned[0] + ".") or module.startswith(banned[1] + "."):
+                  raise SystemExit(f"Unexpected certificate dependency: {module}")
+              path = Path(module.replace(".", "/") + ".lean")
+              pending.extend(re.findall(r"^\s*(?:(?:public|meta|all)\s+)*import\s+(?:all\s+)?(FivePointMonotone[\w.]*)",
+                                        path.read_text(encoding="utf-8"), re.M))
+          print(f"Checked {len(visited)} project modules. The proof targets do not import B01, B02, closed B06 or RZ-6.")
+          PY
+      - name: Audit conditional types and transitive axioms
+        env:
+          TASKS: ${{ matrix.tasks }}
+        run: |
+          test ! -d .lake/build/lib/lean/FivePointMonotone
+          for task in $TASKS; do
+            python3 scripts/verify_task.py "$task" --conditional
+          done
+          test -z "$(find .lake/build/lib/lean/FivePointMonotone \
+            \( -name B02 -o -name 'B02.olean*' -o -name 'B06.olean*' -o -name 'RZ6.olean*' \) -print -quit)"
+          echo "Compiled B02 and RZ-6 certificate modules: 0."
+      - name: Archive checked conditional modules
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          cd .lake/build/lib
+          if [[ "$GROUP" == orders ]]; then
+            tar -czf "$RUNNER_TEMP/conditional.tgz" \
+              lean/FivePointMonotone/Solutions/Orders/B06 \
+              lean/FivePointMonotone/Solutions/Main/M3/Conditional.olean*
+          else
+            tar -czf "$RUNNER_TEMP/conditional.tgz" lean
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conditional-${{ matrix.group }}
+          path: ${{ runner.temp }}/conditional.tgz
+
+  closed-orders:
+    name: Assemble B06 and M-3 from audited artifacts
+    needs: conditional
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - name: Verify the reused B02 inputs
+        run: |
+          python3 scripts/verify_task.py --input-integrity
+          git diff --exit-code 20b84f53bfe99d8fbe88a4db2e5b3a7d750a9bbd -- \
+            lean-toolchain lake-manifest.json lakefile.toml Tasks/Data 'Tasks/B02-*.json' \
+            FivePointMonotone/Rows.lean FivePointMonotone/Replay.lean FivePointMonotone/TaskStatements \
+            FivePointMonotone/Solutions/Orders/B01.lean FivePointMonotone/Solutions/Orders/B01 \
+            FivePointMonotone/Solutions/Orders/B02.lean \
+            FivePointMonotone/Solutions/Orders/B02 \
+            ':(exclude)FivePointMonotone/Solutions/Orders/B02/Ordinary/FreeReuse.lean'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-b06
+          github-token: ${{ github.token }}
+          run-id: 47847637613
+          path: ${{ runner.temp }}/verified
+      - uses: actions/download-artifact@v4
+        with:
+          name: downstream-geometry
+          github-token: ${{ github.token }}
+          run-id: 47830545742
+          path: ${{ runner.temp }}/verified
+      - uses: actions/download-artifact@v4
+        with:
+          name: downstream-classification
+          github-token: ${{ github.token }}
+          run-id: 47830545742
+          path: ${{ runner.temp }}/verified
+      - uses: actions/download-artifact@v4
+        with:
+          name: conditional-orders
+          path: ${{ runner.temp }}/conditions
+      - name: Reuse B02 and verify the closed declarations
+        run: |
+          mkdir -p .lake/build/lib
+          for archive in downstream-geometry downstream-classification verified-b06; do
+            tar -xzf "$RUNNER_TEMP/verified/$archive.tgz" -C .lake/build/lib
+          done
+          tar -xzf "$RUNNER_TEMP/conditions/conditional.tgz" -C .lake/build/lib
+          test -s .lake/build/lib/lean/FivePointMonotone/Solutions/Orders/B02.olean
+          for module in Orders/B06 Main/M3; do
+            path="FivePointMonotone/Solutions/$module"
+            lake env lean -o ".lake/build/lib/lean/$path.olean" "$path.lean"
+          done
+          cat > "$RUNNER_TEMP/Closed.lean" <<'LEAN'
+          import FivePointMonotone.Solutions.Main.M3
+          import FivePointMonotone.Verification.TaskAudit
+          #audit_task FivePointMonotone.Solutions.Orders.b06 : FivePointMonotone.OrderCertificate.CoverageComplete
+          #audit_task FivePointMonotone.Solutions.Main.m3 : FivePointMonotone.Main.HighMinimumReduction
+          #print axioms FivePointMonotone.Solutions.Orders.b06
+          #print axioms FivePointMonotone.Solutions.Main.m3
+          LEAN
+          lake env lean "$RUNNER_TEMP/Closed.lean"
+
+  closed-riesz:
+    name: Assemble closed RZ-8 with only the RZ-6 certificate
+    needs: conditional
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: conditional-riesz
+          path: ${{ runner.temp }}/conditions
+      - name: Build the RZ-6 certificate and audit closed RZ-8
+        run: |
+          mkdir -p .lake/build/lib
+          tar -xzf "$RUNNER_TEMP/conditions/conditional.tgz" -C .lake/build/lib
+          for module in RZ6 RZ8; do
+            path="FivePointMonotone/Solutions/Riesz/$module"
+            lake env lean -o ".lake/build/lib/lean/$path.olean" "$path.lean"
+          done
+          cat > "$RUNNER_TEMP/ClosedRiesz.lean" <<'LEAN'
+          import FivePointMonotone.Solutions.Riesz.RZ8
+          import FivePointMonotone.Verification.TaskAudit
+          #audit_task FivePointMonotone.Solutions.Riesz.rz6 : FivePointMonotone.Riesz.CriticalBernsteinPositive
+          #audit_task FivePointMonotone.Solutions.Riesz.rz8 : FivePointMonotone.Riesz.PositivePhaseTransition
+          #print axioms FivePointMonotone.Solutions.Riesz.rz8
+          LEAN
+          lake env lean "$RUNNER_TEMP/ClosedRiesz.lean"

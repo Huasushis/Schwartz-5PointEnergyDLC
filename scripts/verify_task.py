@@ -70,6 +70,8 @@ def validate_names(task):
     condition = task.get("conditional")
     if condition:
         names += [condition["delivery"], *condition["premises"], *condition["modules"]]
+        if "solutionModule" in condition:
+            names.append(condition["solutionModule"])
         if not condition["premises"]:
             raise SystemExit(f"{task['id']}: a conditional task needs a premise.")
     if any(not NAME.fullmatch(name) for name in names):
@@ -95,7 +97,10 @@ def audit_delivery(task, require=None):
         raise SystemExit(f"{task['id']}: no conditional statement is registered.")
     if not (ROOT / task["solution"]).is_file():
         raise SystemExit(f"Expected a proof in {task['solution']}. Use --statement to check the proposition.")
-    modules = sorted({LIB, task["solutionModule"], *modules_for(task)})
+    solution_module = task["solutionModule"]
+    if require == "conditional":
+        solution_module = condition.get("solutionModule", solution_module)
+    modules = sorted({LIB, solution_module, *modules_for(task)})
     if require == "closed" or not condition:
         commands = [f"#audit_task {task['delivery']} : {task['statement']}"]
     else:

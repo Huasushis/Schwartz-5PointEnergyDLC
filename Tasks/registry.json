@@ -750,7 +750,14 @@
       "solutionModule": "FivePointMonotone.Solutions.Riesz.RZ8",
       "delivery": "FivePointMonotone.Solutions.Riesz.rz8",
       "issue": 21,
-      "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/21"
+      "issueUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/21",
+      "conditional": {
+        "solutionModule": "FivePointMonotone.Solutions.Riesz.RZ8.Conditional",
+        "delivery": "FivePointMonotone.Solutions.Riesz.rz8_conditional",
+        "requires": ["RZ-6"],
+        "premises": ["FivePointMonotone.Riesz.CriticalBernsteinPositive"],
+        "modules": ["FivePointMonotone.TaskStatements.Riesz"]
+      }
     },
     {
       "id": "RZ-9",
@@ -1686,6 +1693,7 @@
       "claimedBy": "qq290637843",
       "claimUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/59#issuecomment-7466562169",
       "conditional": {
+        "solutionModule": "FivePointMonotone.Solutions.Orders.B06.Conditional",
         "delivery": "FivePointMonotone.Solutions.Orders.b06_conditional",
         "requires": [
           "B01",
@@ -1817,6 +1825,7 @@
       "claimedBy": "dtq1997",
       "claimUrl": "https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/62#issuecomment-7465560016",
       "conditional": {
+        "solutionModule": "FivePointMonotone.Solutions.Main.M3.Conditional",
         "delivery": "FivePointMonotone.Solutions.Main.m3_conditional",
         "requires": [
           "B03",
