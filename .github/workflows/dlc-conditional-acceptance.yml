@@ -83,8 +83,9 @@ jobs:
           cd .lake/build/lib
           if [[ "$GROUP" == orders ]]; then
             tar -czf "$RUNNER_TEMP/conditional.tgz" \
-              lean/FivePointMonotone/Solutions/Orders/B06 \
-              lean/FivePointMonotone/Solutions/Main/M3/Conditional.olean*
+              lean/FivePointMonotone/Solutions/Orders/B06/Conditional.olean* \
+              lean/FivePointMonotone/Solutions/Main/M3/Conditional.olean* \
+              lean/FivePointMonotone/TaskStatements/Main.olean*
           else
             tar -czf "$RUNNER_TEMP/conditional.tgz" lean
           fi
@@ -131,22 +132,18 @@ jobs:
           path: ${{ runner.temp }}/verified
       - uses: actions/download-artifact@v4
         with:
-          name: downstream-classification
-          github-token: ${{ github.token }}
-          run-id: 47830545742
-          path: ${{ runner.temp }}/verified
-      - uses: actions/download-artifact@v4
-        with:
           name: conditional-orders
           path: ${{ runner.temp }}/conditions
       - name: Reuse B02 and verify the closed declarations
         run: |
           mkdir -p .lake/build/lib
-          for archive in downstream-geometry downstream-classification verified-b06; do
-            tar -xzf "$RUNNER_TEMP/verified/$archive.tgz" -C .lake/build/lib
-          done
+          du -h "$RUNNER_TEMP"/verified/*.tgz "$RUNNER_TEMP/conditions/conditional.tgz"
+          tar -xzf "$RUNNER_TEMP/verified/downstream-geometry.tgz" -C .lake/build/lib
+          tar -xzf "$RUNNER_TEMP/verified/verified-b06.tgz" -C .lake/build/lib \
+            --exclude='lean/FivePointMonotone/Solutions/Orders/B06.*'
           tar -xzf "$RUNNER_TEMP/conditions/conditional.tgz" -C .lake/build/lib
           test -s .lake/build/lib/lean/FivePointMonotone/Solutions/Orders/B02.olean
+          test -s .lake/build/lib/lean/FivePointMonotone/TaskStatements/Main.olean
           for module in Orders/B06 Main/M3; do
             path="FivePointMonotone/Solutions/$module"
             lake env lean -o ".lake/build/lib/lean/$path.olean" "$path.lean"
