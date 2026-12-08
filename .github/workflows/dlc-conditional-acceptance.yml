@@ -109,7 +109,8 @@ jobs:
       - name: Verify the reused B02 inputs
         run: |
           python3 scripts/verify_task.py --input-integrity
-          git diff --exit-code 20b84f53bfe99d8fbe88a4db2e5b3a7d750a9bbd -- \
+          # This main-line snapshot has the same B01 and B02 inputs as the artifact producer.
+          git diff --exit-code 392b04f8edbe6467d9570f288b36d7d6b0f4aab4 -- \
             lean-toolchain lake-manifest.json lakefile.toml Tasks/Data 'Tasks/B02-*.json' \
             FivePointMonotone/Rows.lean FivePointMonotone/Replay.lean FivePointMonotone/TaskStatements \
             FivePointMonotone/Solutions/Orders/B01.lean FivePointMonotone/Solutions/Orders/B01 \
