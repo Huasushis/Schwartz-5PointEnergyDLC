@@ -79,9 +79,11 @@ s_\ast\approx 0.15096,\qquad s_\dagger\approx 0.14367.
 
 边界函数 $A(b)$ 由 Gaussian 势的等能方程和固定乘积驻点方程确定。论文还给出正四棱锥端点的刚性，并在两种约束下分别确定最小删除集和删除面积下确界。 [可实现域论文](docs/phase-diagram/papers/可行域边界论文_重写与Lean拆解.md) · [形式化指南](docs/phase-diagram/可行域形式化指南.md)
 
-## 相图任务现已开放
+## 认领与实现
 
-相图扩展共有 54 项待完成任务开放认领。 [公开进度页](https://phat-137.github.io/Schwartz-5PointEnergyDLC/)
+**主定理众包已结束。** 63 项分类任务均已通过 Lean 验收。 [主定理任务记录](TASKS.md)
+
+**相图研究众包开放认领。** 多相共存与精确可实现域共有 54 项待完成任务。 [相图任务清单](docs/phase-diagram/任务与依赖.md) · [公开进度页](https://phat-137.github.io/Schwartz-5PointEnergyDLC/)
 
 1. 从任务清单打开对应 Issue，查看认领留言和相关 PR。任务空闲时，按下方模板留言登记。最早仍有效的登记优先，登记后即可开工。 [相图任务清单](docs/phase-diagram/任务与依赖.md)
 2. 按任务卡的固定 Lean 命题实现，从当前 `main` 开始工作。直接依赖以命题参数列出，各任务独立验收。认领数值任务时，先读形式化指南里的选参、证书压缩策略和复核方法，再用随仓库提供的数据。 [相图实现指南](docs/phase-diagram/README.md) · [数值参考与复核](docs/phase-diagram/数值参考.md)
