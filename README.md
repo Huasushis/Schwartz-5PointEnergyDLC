@@ -61,6 +61,7 @@ E_V(x_0,\ldots,x_4)=\sum_{0\le i\lt j\le4}V(r_{ij}^2).
 - [修订版数学论文](docs/五点完全单调势_数学论文_修订版.md)
 - [自包含形式化说明](docs/自包含形式化说明.md)与[证明节对应表](docs/证明节与任务对应.md)
 - [独立重放验证](#独立重放验证)
+- [GitHub Actions 验证实测记录](docs/独立验证实测记录.md)
 - [任务清单与任务卡](TASKS.md)
 - [GitHub 任务记录](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues?q=is%3Aissue+label%3A%E4%BC%97%E5%8C%85%E4%BB%BB%E5%8A%A1)
 - [原 50 项工作量复核与拆分依据](docs/任务工作量复核.md)
