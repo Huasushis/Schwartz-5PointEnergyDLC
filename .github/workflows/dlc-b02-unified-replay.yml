@@ -1,0 +1,163 @@
+name: DLC B02 unified replay study
+
+on:
+  push:
+    branches: [verify/dlc-b02-unified-replay]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: dlc-b02-unified-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    name: Replay and compare packet ${{ matrix.packet }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        packet: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]
+    env:
+      LEAN_NUM_THREADS: 1
+      PACKET: ${{ matrix.packet }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - name: Check fixed inputs and unchanged dependencies
+        run: |
+          python3 scripts/verify_task.py --input-integrity
+          git diff --exit-code 714eae251a0c8c0ec3b5c3f2e353ca1c483630ec -- \
+            lean-toolchain lake-manifest.json lakefile.toml Bench Tasks \
+            FivePointMonotone \
+            ':(exclude,glob)FivePointMonotone/Solutions/Orders/B02/Complete/P??G??.lean' \
+            ':(exclude)FivePointMonotone/Solutions/Orders/B02/ReplayParameters.lean'
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-b06
+          github-token: ${{ github.token }}
+          run-id: 47847637613
+          path: ${{ runner.temp }}/base
+      - name: Build the shared rule and compare both versions on one Runner
+        run: |
+          nproc
+          lscpu | sed -n '/Model name:/p'
+          mkdir -p .lake/build/lib
+          tar -xzf "$RUNNER_TEMP/base/verified-b06.tgz" -C .lake/build/lib
+          path=FivePointMonotone/Solutions/Orders/B02/ReplayParameters
+          lake env lean -o ".lake/build/lib/lean/$path.olean" "$path.lean"
+          python3 -B -u scripts/benchmark_b02_unified.py --packet "$PACKET" --out "$RUNNER_TEMP/timings.json"
+      - name: Archive audited replacements
+        run: |
+          cd .lake/build/lib
+          base=lean/FivePointMonotone/Solutions/Orders/B02
+          tar -czf "$RUNNER_TEMP/packet.tgz" \
+            "$base"/Complete/P"$PACKET"G*.olean* "$base"/Complete/P"$PACKET".olean*
+          if [[ "$PACKET" == 01 ]]; then
+            tar -czf "$RUNNER_TEMP/policy.tgz" "$base"/ReplayParameters.olean*
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unified-packet-${{ matrix.packet }}
+          path: |
+            ${{ runner.temp }}/packet.tgz
+            ${{ runner.temp }}/timings.json
+            ${{ runner.temp }}/policy.tgz
+
+  assemble:
+    name: Audit B02 and B06 with the unified implementation
+    needs: replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-b06
+          github-token: ${{ github.token }}
+          run-id: 47847637613
+          path: ${{ runner.temp }}/base
+      - uses: actions/download-artifact@v4
+        with:
+          name: conditional-orders
+          github-token: ${{ github.token }}
+          run-id: 48086774711
+          path: ${{ runner.temp }}/coverage/orders
+      - uses: actions/download-artifact@v4
+        with:
+          name: conditional-index
+          github-token: ${{ github.token }}
+          run-id: 48086774711
+          path: ${{ runner.temp }}/coverage/index
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unified-packet-*
+          path: ${{ runner.temp }}/packets
+      - name: Assemble audited modules and verify original coverage
+        run: |
+          python3 scripts/verify_task.py --input-integrity
+          mkdir -p .lake/build/lib
+          tar -xzf "$RUNNER_TEMP/base/verified-b06.tgz" -C .lake/build/lib \
+            --exclude='lean/FivePointMonotone/Solutions/Orders/B06.*'
+          for group in orders index; do
+            tar -xzf "$RUNNER_TEMP/coverage/$group/conditional.tgz" -C .lake/build/lib
+          done
+          tar -xzf "$RUNNER_TEMP/packets/unified-packet-01/policy.tgz" -C .lake/build/lib
+          for packet in {01..14}; do
+            tar -xzf "$RUNNER_TEMP/packets/unified-packet-$packet/packet.tgz" -C .lake/build/lib
+          done
+          for module in B02/Complete/All B02 B06; do
+            path="FivePointMonotone/Solutions/Orders/$module"
+            lake env lean -o ".lake/build/lib/lean/$path.olean" "$path.lean"
+          done
+          cat > "$RUNNER_TEMP/UnifiedAudit.lean" <<'LEAN'
+          import FivePointMonotone.Solutions.Orders.B06
+          import FivePointMonotone.Verification.TaskAudit
+          #audit_task FivePointMonotone.Solutions.Orders.b02 : FivePointMonotone.OrderCertificate.AllBatchesAccepted
+          #audit_task FivePointMonotone.Solutions.Orders.b06 : FivePointMonotone.OrderCertificate.CoverageComplete
+          #print axioms FivePointMonotone.Solutions.Orders.b02
+          #print axioms FivePointMonotone.Solutions.Orders.b06
+          LEAN
+          lake env lean "$RUNNER_TEMP/UnifiedAudit.lean"
+      - name: Consolidate the paired timings
+        run: |
+          python3 - <<'PY' | tee "$RUNNER_TEMP/unified-b02-results.md" >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import os
+          from pathlib import Path
+          from statistics import mean
+
+          print("# B02 unified replay — same-Runner comparisons")
+          print()
+          print("| Packet | Module | Original s | Unified s | Original peak RSS GiB | Unified peak RSS GiB |")
+          print("| --- | --- | ---: | ---: | ---: | ---: |")
+          root = Path(os.environ["RUNNER_TEMP"]) / "packets"
+          for i in range(1, 15):
+              item = json.loads((root / f"unified-packet-{i:02}" / "timings.json").read_text())
+              rows = item["same_runner_comparison"]
+              base = [row for row in rows if row["variant"] == "original"]
+              new = [row for row in rows if row["variant"] == "candidate"]
+              secs = lambda rs: mean(row["wall_seconds"] for row in rs)
+              rss = lambda rs: max(row["max_rss_kib"] for row in rs) / 2**20
+              print(f'| {i:02} | {item["sample"]} | {secs(base):.2f} | {secs(new):.2f} | {rss(base):.2f} | {rss(new):.2f} |')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audited-unified-b02-results
+          path: |
+            ${{ runner.temp }}/unified-b02-results.md
+            ${{ runner.temp }}/packets/**/timings.json
