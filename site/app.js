@@ -224,7 +224,7 @@ function setupDependencies() {
   const groups = [];
   const internalPaths = [];
   let current = "";
-  const order = ["F", "G", "RZ", "B", "M"];
+  const order = [...GROUPS.keys()];
   const svg = (tag, attrs = {}) => {
     const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
@@ -351,6 +351,30 @@ function setupDependencies() {
   if (main) {
     if (orders) container.append(down());
     container.append(main);
+  }
+
+  const phaseCommon = groupSections.get("PC");
+  const phases = groupSections.get("NP");
+  const domainProof = groupSections.get("DP");
+  const domainNumeric = groupSections.get("DN");
+  if (phaseCommon) {
+    if (main) container.append(down());
+    container.append(phaseCommon);
+  }
+  if (phases || domainProof || domainNumeric) {
+    const successors = element("div", "roadmap-branches");
+    const domain = element("div", "roadmap-branch");
+    if (phases) {
+      const branch = element("div", "roadmap-branch");
+      branch.append(phases);
+      successors.append(branch);
+    }
+    if (domainNumeric) domain.append(domainNumeric);
+    if (domainNumeric && domainProof) domain.append(down());
+    if (domainProof) domain.append(domainProof);
+    if (domain.childElementCount) successors.append(domain);
+    if (phaseCommon || main) container.append(down());
+    container.append(successors);
   }
 
   function roundedRoute(points) {
@@ -534,7 +558,7 @@ function navigation() {
 const stamp = DATA.stamp ? new Date(DATA.stamp) : null;
 get("snapshot-date").textContent = stamp && !Number.isNaN(stamp.valueOf()) ? dateFormat.format(stamp) + " · 北京时间" : "";
 if (Number.isFinite(DATA.sourceCount)) {
-  get("task-index-note").textContent = fmt(TASKS.length) + " 张任务卡覆盖自包含说明中的 " +
+  get("task-index-note").textContent = fmt(TASKS.length) + " 张任务卡。原分类对应 " +
     fmt(DATA.sourceCount) + " 个证明节。";
 }
 setupTheme();

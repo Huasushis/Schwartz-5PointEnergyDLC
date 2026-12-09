@@ -177,10 +177,11 @@ def main():
         fixed_fields = ("statement", "module", "delivery", "solution", "solutionModule", "conditional")
         for identifier in sorted(selected_ids):
             row, old = by_id.get(identifier), previous.get(identifier)
-            if not row or not old or any(old.get(key) != row.get(key) for key in fixed_fields):
+            if not row or (old and any(old.get(key) != row.get(key) for key in fixed_fields)):
                 raise SystemExit(f"{identifier}: review changes to the registered interface before delivering its proof.")
             validate_names(row)
-            audit_delivery(row, "closed" if old.get("status") == "complete" else None)
+            complete = row["status"] == "complete" or (old and old.get("status") == "complete")
+            audit_delivery(row, "closed" if complete else None)
         print(f"Checked {len(selected_ids)} changed task deliveries.")
         return
     if args.all_statements:

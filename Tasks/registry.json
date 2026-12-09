@@ -278,6 +278,22 @@
     {
       "id": "M",
       "title": "主定理"
+    },
+    {
+      "id": "PC",
+      "title": "相图公共接口"
+    },
+    {
+      "id": "NP",
+      "title": "任意有限相共存"
+    },
+    {
+      "id": "DN",
+      "title": "可行域数值验证"
+    },
+    {
+      "id": "DP",
+      "title": "可行域解析与装配"
     }
   ],
   "tasks": [
@@ -1847,6 +1863,923 @@
           "FivePointMonotone.TaskStatements.Main"
         ]
       }
+    },
+    {
+      "id": "N01",
+      "title": "两深度参数的全等辨识",
+      "group": "PC",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n01Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N01.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N01.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N01",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n01"
+    },
+    {
+      "id": "N02",
+      "title": "半轴完全单调势的解析性",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n02Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N02.md",
+      "deps": [
+        "F-9",
+        "F-10"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N02.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N02",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n02"
+    },
+    {
+      "id": "N03",
+      "title": "逐坐标极小曲线",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n03Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N03.md",
+      "deps": [
+        "N02"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N03.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N03",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n03"
+    },
+    {
+      "id": "N04",
+      "title": "极小曲线的解析延拓",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n04Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N04.md",
+      "deps": [
+        "N02",
+        "N03"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N04.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N04",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n04"
+    },
+    {
+      "id": "N05",
+      "title": "固定势的极小全等类有限",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n05Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N05.md",
+      "deps": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "M-2"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N05.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N05",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n05"
+    },
+    {
+      "id": "N06",
+      "title": "统一尺度与指数估计",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n06Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N06.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N06.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N06",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n06"
+    },
+    {
+      "id": "N07",
+      "title": "分离区域上的能量比较",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n07Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N07.md",
+      "deps": [
+        "N06"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N07.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N07",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n07"
+    },
+    {
+      "id": "N08",
+      "title": "受限极小点的缩放定位",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n08Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N08.md",
+      "deps": [
+        "N06",
+        "N07"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N08.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N08",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n08"
+    },
+    {
+      "id": "N09",
+      "title": "各区域唯一非退化极小点",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n09Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N09.md",
+      "deps": [
+        "N06",
+        "N07",
+        "N08"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N09.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N09",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n09"
+    },
+    {
+      "id": "N10",
+      "title": "相邻能量差的有限增量估计",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n10Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N10.md",
+      "deps": [
+        "N06",
+        "N09"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N10.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N10",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n10"
+    },
+    {
+      "id": "N11",
+      "title": "唯一调平权重与迭代收敛",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n11Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N11.md",
+      "deps": [
+        "N06",
+        "N07",
+        "N09",
+        "N10"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N11.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N11",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n11"
+    },
+    {
+      "id": "N12",
+      "title": "任意有限相数的精确构造",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n12Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N12.md",
+      "deps": [
+        "N01",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "M-2"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N12.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N12",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n12"
+    },
+    {
+      "id": "N13T",
+      "title": "有限维闭盒的端面零点定理",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n13tSpec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N13T.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N13T.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N13T",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n13t"
+    },
+    {
+      "id": "N13",
+      "title": "目标深度的精确联合实现",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n13Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N13.md",
+      "deps": [
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13T"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N13.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N13",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n13"
+    },
+    {
+      "id": "N14",
+      "title": "相对能量的解析坐标与余维",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.n14Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/N14.md",
+      "deps": [
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/N14.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.N14",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.n14"
+    },
+    {
+      "id": "NA",
+      "title": "多相后续主定理组装",
+      "group": "NP",
+      "statement": "FivePointMonotone.PhaseDiagram.Phases.assembleSpec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Phases",
+      "card": "Tasks/PhaseDiagram/NA.md",
+      "deps": [
+        "N01",
+        "N02",
+        "N03",
+        "N04",
+        "N05",
+        "N06",
+        "N07",
+        "N08",
+        "N09",
+        "N10",
+        "N11",
+        "N12",
+        "N13T",
+        "N13",
+        "N14",
+        "M-2"
+      ],
+      "status": "complete",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/N/NA.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.N.NA",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.N.na"
+    },
+    {
+      "id": "PD-A01",
+      "title": "球面分类与有序参数",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a01Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A01.md",
+      "deps": [
+        "N01",
+        "F-1",
+        "M-2"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A01.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A01",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a01"
+    },
+    {
+      "id": "PD-A02",
+      "title": "完全单调势的 Gaussian 谱",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a02Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A02.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A02.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A02",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a02"
+    },
+    {
+      "id": "PD-A03",
+      "title": "几何驻点与谱消项",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a03Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A03.md",
+      "deps": [
+        "PD-A02"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A03.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A03",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a03"
+    },
+    {
+      "id": "PD-A04",
+      "title": "幂级数与指数多项式的零点",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a04Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A04.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A04.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A04",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a04"
+    },
+    {
+      "id": "PD-A05",
+      "title": "低阶矩与混合谱的系数约束",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a05Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A05.md",
+      "deps": [
+        "PD-A02"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A05.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A05",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a05"
+    },
+    {
+      "id": "PD-A06",
+      "title": "移位矩差商与展开",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a06Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A06.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A06.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A06",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a06"
+    },
+    {
+      "id": "PD-A07",
+      "title": "临界支撑与不等深矩形排除",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a07Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A07.md",
+      "deps": [
+        "PD-A04",
+        "PD-A06",
+        "PD-N01",
+        "PD-N03"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A07.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A07",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a07"
+    },
+    {
+      "id": "PD-A08",
+      "title": "最大浅层深度与乘积界",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a08Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A08.md",
+      "deps": [
+        "PD-A02",
+        "PD-A03",
+        "PD-A05",
+        "PD-A07",
+        "PD-N02"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A08.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A08",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a08"
+    },
+    {
+      "id": "PD-A09",
+      "title": "固定乘积唯一极小与软指数",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a09Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A09.md",
+      "deps": [
+        "PD-A04"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A09.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A09",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a09"
+    },
+    {
+      "id": "PD-A10",
+      "title": "连续边界根弧与外侧支撑",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a10Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A10.md",
+      "deps": [
+        "PD-A04",
+        "PD-A05",
+        "PD-A06",
+        "PD-A07",
+        "PD-A09",
+        "PD-N04",
+        "PD-N05",
+        "PD-N06",
+        "PD-N07"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A10.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A10",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a10"
+    },
+    {
+      "id": "PD-A11",
+      "title": "乘积约束内的唯一全局极小",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a11Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A11.md",
+      "deps": [
+        "PD-A09",
+        "PD-A10"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A11.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A11",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a11"
+    },
+    {
+      "id": "PD-A12",
+      "title": "紧闭域的双 Gaussian 构造",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a12Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A12.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A12.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A12",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a12"
+    },
+    {
+      "id": "PD-A13",
+      "title": "单 Gaussian 相变与内部实现",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a13Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A13.md",
+      "deps": [
+        "PD-A01",
+        "PD-A02",
+        "PD-A03",
+        "PD-A08",
+        "PD-A09",
+        "PD-A10",
+        "PD-A11",
+        "PD-A12",
+        "PD-N01"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A13.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A13",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a13"
+    },
+    {
+      "id": "PD-A14",
+      "title": "精确可实现域",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a14Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A14.md",
+      "deps": [
+        "PD-A01",
+        "PD-A08",
+        "PD-A09",
+        "PD-A10",
+        "PD-A11",
+        "PD-A13",
+        "PD-N01",
+        "PD-N03"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A14.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A14",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a14"
+    },
+    {
+      "id": "PD-A15",
+      "title": "正方锥稳定性上界",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a15Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A15.md",
+      "deps": [
+        "PD-A02",
+        "PD-A03",
+        "PD-N08"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A15.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A15",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a15"
+    },
+    {
+      "id": "PD-A16",
+      "title": "删除区域严格嵌套",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a16Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A16.md",
+      "deps": [
+        "PD-A03",
+        "PD-A15",
+        "PD-N09",
+        "PD-N10"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A16.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A16",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a16"
+    },
+    {
+      "id": "PD-A17",
+      "title": "闭域内部正方锥及非对角逼近",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a17Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A17.md",
+      "deps": [
+        "PD-A09",
+        "PD-A12",
+        "PD-A14",
+        "PD-A16",
+        "PD-A15"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A17.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A17",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a17"
+    },
+    {
+      "id": "PD-A18",
+      "title": "谱紧性与极限比较",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a18Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A18.md",
+      "deps": [
+        "PD-A02"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A18.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A18",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a18"
+    },
+    {
+      "id": "PD-A19",
+      "title": "五个符号块的积分零点数",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a19Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A19.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A19.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A19",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a19"
+    },
+    {
+      "id": "PD-A20",
+      "title": "次水平集的等能比较传递",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a20Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A20.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A20.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A20",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a20"
+    },
+    {
+      "id": "PD-A21",
+      "title": "两个必要删除集",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a21Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A21.md",
+      "deps": [
+        "PD-A03",
+        "PD-A04",
+        "PD-A09",
+        "PD-A18",
+        "PD-A19",
+        "PD-A20",
+        "PD-N11",
+        "PD-N12",
+        "PD-N13",
+        "PD-N14"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A21.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A21",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a21"
+    },
+    {
+      "id": "PD-A22",
+      "title": "自然删除的集合最小性",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a22Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A22.md",
+      "deps": [
+        "PD-A03",
+        "PD-A09",
+        "PD-A13",
+        "PD-A14",
+        "PD-A15",
+        "PD-A17",
+        "PD-A21",
+        "PD-N08"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A22.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A22",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a22"
+    },
+    {
+      "id": "PD-A23",
+      "title": "固定外端点的面积下确界",
+      "group": "DP",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.a23Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-A23.md",
+      "deps": [
+        "PD-A13",
+        "PD-A14",
+        "PD-A16",
+        "PD-A17",
+        "PD-A21",
+        "PD-A22",
+        "PD-A15"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/A23.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.A23",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.a23"
+    },
+    {
+      "id": "PD-N01",
+      "title": "正方锥临界根与有限支撑符号",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n01Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N01.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N01.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N01",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n01"
+    },
+    {
+      "id": "PD-N02",
+      "title": "薄域上的十二个矩不等式",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n02Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N02.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N02.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N02",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n02"
+    },
+    {
+      "id": "PD-N03",
+      "title": "对角临界根与有限偏导正性",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n03Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N03.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N03.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N03",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n03"
+    },
+    {
+      "id": "PD-N04",
+      "title": "对角端的边界根弧",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n04Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N04.md",
+      "deps": [
+        "PD-N03"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N04.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N04",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n04"
+    },
+    {
+      "id": "PD-N05",
+      "title": "中段的边界根弧",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n05Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N05.md",
+      "deps": [
+        "PD-N03"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N05.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N05",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n05"
+    },
+    {
+      "id": "PD-N06",
+      "title": "上段的边界根弧",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n06Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N06.md",
+      "deps": [
+        "PD-N03"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N06.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N06",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n06"
+    },
+    {
+      "id": "PD-N07",
+      "title": "三角双锥端的边界根弧",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n07Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N07.md",
+      "deps": [
+        "PD-N03"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N07.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N07",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n07"
+    },
+    {
+      "id": "PD-N08",
+      "title": "稳定临界根与支撑符号",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n08Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N08.md",
+      "deps": [],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N08.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N08",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n08"
+    },
+    {
+      "id": "PD-N09",
+      "title": "对角邻域的嵌套导数",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n09Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N09.md",
+      "deps": [
+        "PD-N03",
+        "PD-A15"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N09.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N09",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n09"
+    },
+    {
+      "id": "PD-N10",
+      "title": "余域的嵌套导数",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n10Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N10.md",
+      "deps": [
+        "PD-N03",
+        "PD-A15"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N10.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N10",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n10"
+    },
+    {
+      "id": "PD-N11",
+      "title": "外端点精确窄包围",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n11Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N11.md",
+      "deps": [
+        "PD-N01",
+        "PD-A15"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N11.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N11",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n11"
+    },
+    {
+      "id": "PD-N12",
+      "title": "对角邻域的径向等能三符号",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n12Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N12.md",
+      "deps": [
+        "PD-N01",
+        "PD-A15"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N12.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N12",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n12"
+    },
+    {
+      "id": "PD-N13",
+      "title": "余域的径向等能三符号",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n13Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N13.md",
+      "deps": [
+        "PD-N01",
+        "PD-N08"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N13.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N13",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n13"
+    },
+    {
+      "id": "PD-N14",
+      "title": "原最大深度软势的有限支撑符号",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n14Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N14.md",
+      "deps": [
+        "PD-N01",
+        "PD-A15"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N14.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N14",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n14"
+    },
+    {
+      "id": "PD-N15",
+      "title": "自然删除面积有理包围",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n15Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N15.md",
+      "deps": [
+        "PD-N08"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N15.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N15",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n15"
+    },
+    {
+      "id": "PD-N16",
+      "title": "外端点删除面积有理包围",
+      "group": "DN",
+      "statement": "FivePointMonotone.PhaseDiagram.Domain.n16Spec",
+      "module": "FivePointMonotone.TaskStatements.PhaseDiagram.Domain",
+      "card": "Tasks/PhaseDiagram/PD-N16.md",
+      "deps": [
+        "PD-N01",
+        "PD-A15"
+      ],
+      "status": "statement",
+      "solution": "FivePointMonotone/Solutions/PhaseDiagram/Domain/N16.lean",
+      "solutionModule": "FivePointMonotone.Solutions.PhaseDiagram.Domain.N16",
+      "delivery": "FivePointMonotone.Solutions.PhaseDiagram.Domain.n16"
     }
   ],
   "milestones": [
