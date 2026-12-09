@@ -10,7 +10,7 @@
 | 交付声明 | `FivePointMonotone.Solutions.PhaseDiagram.Domain.a09` |
 | 原论文位置 | [§5 R12–R13](../../docs/phase-diagram/papers/可行域边界论文_重写与Lean拆解.md) |
 | 实现步骤 | [本任务形式化指南](../../docs/phase-diagram/可行域形式化指南.md#pd-a09) |
-| 认领 | 开放时填写对应 GitHub Issue |
+| 认领 | [#157](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/157) |
 
 ## 本地验收
 

@@ -10,7 +10,7 @@ s 增大时，较小深度非正能量差的低乘积点进入较大深度的严
 | 交付声明 | `FivePointMonotone.Solutions.PhaseDiagram.Domain.a16` |
 | 原论文位置 | [§8 N1–N5](../../docs/phase-diagram/papers/可行域边界论文_重写与Lean拆解.md) |
 | 实现步骤 | [本任务形式化指南](../../docs/phase-diagram/可行域形式化指南.md#pd-a16) |
-| 认领 | 开放时填写对应 GitHub Issue |
+| 认领 | [#164](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/issues/164) |
 
 ## 本地验收
 
