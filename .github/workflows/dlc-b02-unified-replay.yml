@@ -13,7 +13,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    name: Compile the shared Lean entry point
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-b06
+          github-token: ${{ github.token }}
+          run-id: 47847637613
+          path: ${{ runner.temp }}/base
+      - name: Compile and bundle only the shared policy
+        run: |
+          mkdir -p .lake/build/lib
+          tar -xzf "$RUNNER_TEMP/base/verified-b06.tgz" -C .lake/build/lib
+          path=FivePointMonotone/Solutions/Orders/B02/ReplayParameters
+          lake env lean -o ".lake/build/lib/lean/$path.olean" "$path.lean"
+          cd .lake/build/lib/lean
+          tar -czf "$RUNNER_TEMP/policy.tgz" "$path.olean"*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unified-replay-policy
+          path: ${{ runner.temp }}/policy.tgz
+
   replay:
+    needs: prepare
     name: Replay and compare packet ${{ matrix.packet }}
     runs-on: ubuntu-latest
     strategy:
@@ -47,14 +78,17 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47847637613
           path: ${{ runner.temp }}/base
-      - name: Build the shared rule and compare both versions on one Runner
+      - uses: actions/download-artifact@v4
+        with:
+          name: unified-replay-policy
+          path: ${{ runner.temp }}/policy
+      - name: Compare both versions on one Runner
         run: |
           nproc
           lscpu | sed -n '/Model name:/p'
           mkdir -p .lake/build/lib
           tar -xzf "$RUNNER_TEMP/base/verified-b06.tgz" -C .lake/build/lib
-          path=FivePointMonotone/Solutions/Orders/B02/ReplayParameters
-          lake env lean -o ".lake/build/lib/lean/$path.olean" "$path.lean"
+          tar -xzf "$RUNNER_TEMP/policy/policy.tgz" -C .lake/build/lib/lean
           python3 -B -u scripts/benchmark_b02_unified.py --packet "$PACKET" --out "$RUNNER_TEMP/timings.json"
       - name: Archive audited replacements
         run: |
@@ -62,16 +96,12 @@ jobs:
           base=lean/FivePointMonotone/Solutions/Orders/B02
           tar -czf "$RUNNER_TEMP/packet.tgz" \
             "$base"/Complete/P"$PACKET"G*.olean* "$base"/Complete/P"$PACKET".olean*
-          if [[ "$PACKET" == 01 ]]; then
-            tar -czf "$RUNNER_TEMP/policy.tgz" "$base"/ReplayParameters.olean*
-          fi
       - uses: actions/upload-artifact@v4
         with:
           name: unified-packet-${{ matrix.packet }}
           path: |
             ${{ runner.temp }}/packet.tgz
             ${{ runner.temp }}/timings.json
-            ${{ runner.temp }}/policy.tgz
 
   assemble:
     name: Audit B02 and B06 with the unified implementation
@@ -107,6 +137,10 @@ jobs:
         with:
           pattern: unified-packet-*
           path: ${{ runner.temp }}/packets
+      - uses: actions/download-artifact@v4
+        with:
+          name: unified-replay-policy
+          path: ${{ runner.temp }}/policy
       - name: Assemble audited modules and verify original coverage
         run: |
           python3 scripts/verify_task.py --input-integrity
@@ -116,7 +150,7 @@ jobs:
           for group in orders index; do
             tar -xzf "$RUNNER_TEMP/coverage/$group/conditional.tgz" -C .lake/build/lib
           done
-          tar -xzf "$RUNNER_TEMP/packets/unified-packet-01/policy.tgz" -C .lake/build/lib
+          tar -xzf "$RUNNER_TEMP/policy/policy.tgz" -C .lake/build/lib/lean
           for packet in {01..14}; do
             tar -xzf "$RUNNER_TEMP/packets/unified-packet-$packet/packet.tgz" -C .lake/build/lib
           done

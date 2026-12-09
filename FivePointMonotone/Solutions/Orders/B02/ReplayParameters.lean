@@ -15,7 +15,7 @@ private def replayParameters (m : Model) (weights : Array Entry) :
   let idx := table (nested m.allowed)
   let rows := Planes.eqs m idx.get? ++ Planes.ineqs m idx.get?
   let mut mass := 0
-  let mut cuts := #[]
+  let mut cutEnds := #[]
   let mut products := 0
   let mut rowCount := 0
   for i in [:weights.size] do
@@ -23,30 +23,30 @@ private def replayParameters (m : Model) (weights : Array Entry) :
     let row ← rows[rowIndex]?
     let rowProducts := row.size
     if rowCount > 0 && (rowCount >= 128 || products + rowProducts > 8192) then
-      cuts := cuts.push i
+      cutEnds := cutEnds.push i
       products := 0
       rowCount := 0
     mass := row.foldl (fun acc entry => acc + (multiplier * entry.2).natAbs) mass
     products := products + rowProducts
     rowCount := rowCount + 1
-  if !cuts.isEmpty then
-    cuts := cuts.push weights.size
-  return (Nat.log2 (2 * mass) + 1, cuts)
+  if !cutEnds.isEmpty then
+    cutEnds := cutEnds.push weights.size
+  return (Nat.log2 (2 * mass) + 1, cutEnds)
 
 open Lean Elab Command in
 elab "geometric_case_auto " out:ident " from " ws:ident j:num
     " axes " js:term:max " claims " k:num universal:(&"universal")? interior:(&"interior")? : command => do
   let (model, weights) ← liftTermElabM do Hints.input ws j.getNat
-  let some (bits, endsAt) := replayParameters model weights
+  let some (bitWidth, endsAt) := replayParameters model weights
     | throwErrorAt j "could not plan the packed replay"
-  let width := Syntax.mkNumLit (toString bits)
-  let cuts := endsAt.map fun cut => Syntax.mkNumLit (toString cut)
+  let width := Syntax.mkNumLit (toString bitWidth)
+  let cutLiterals := endsAt.map fun cut => Syntax.mkNumLit (toString cut)
   -- The existing elaborator checks all checkpoint equalities and the final signs.
   if universal.isSome then
-    elabCommand (← `(geometric_case $out from $ws $j bits $width axes $js claims $k cuts [$cuts,*] universal))
+    elabCommand (← `(geometric_case $out from $ws $j bits $width axes $js claims $k cuts [$cutLiterals,*] universal))
   else if interior.isSome then
-    elabCommand (← `(geometric_case $out from $ws $j bits $width axes $js claims $k cuts [$cuts,*] interior))
+    elabCommand (← `(geometric_case $out from $ws $j bits $width axes $js claims $k cuts [$cutLiterals,*] interior))
   else
-    elabCommand (← `(geometric_case $out from $ws $j bits $width axes $js claims $k cuts [$cuts,*]))
+    elabCommand (← `(geometric_case $out from $ws $j bits $width axes $js claims $k cuts [$cutLiterals,*]))
 
 end FivePointMonotone.Solutions.Orders.Batches.Packed
