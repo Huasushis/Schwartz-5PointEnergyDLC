@@ -132,9 +132,11 @@
   .roadmap-fork { background: linear-gradient(#8475b4,#8475b4) center top / 6px 17px no-repeat, conic-gradient(from -45deg at 50% 100%, #8475b4 0deg 90deg, transparent 90deg) center bottom / 22px 11px no-repeat; }
   .roadmap-branch + .roadmap-branch { border-top: 2px dashed var(--line); padding-top: 14px; }
 }
-.stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
-.stats > .stat { justify-self: center; width: min(100%, 330px); text-align: center; }
-.stat-figure, [data-theme="schwartz"] .stat-figure { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2vw, 28px); min-height: 55px; }
+@media (max-width: 1049px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.stats > .stat { text-align: center; }
+.stat-figure, [data-theme="schwartz"] .stat-figure { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 1.4vw, 20px); min-height: 55px; }
 .stat-monster, [data-theme="schwartz"] .stat-monster {
   display: block;
   width: clamp(46px, 6vw, 84px);

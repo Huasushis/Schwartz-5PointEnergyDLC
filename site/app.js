@@ -93,10 +93,15 @@ function numberMonster(value, className) {
 }
 
 function renderStats() {
-  const complete = TASKS.filter((task) => task.status === "complete").length;
+  const phaseGroups = new Set(["PC", "NP", "DN", "DP"]);
+  const classification = TASKS.filter((task) => !phaseGroups.has(task.group));
+  const phaseDiagram = TASKS.filter((task) => phaseGroups.has(task.group));
+  const countAccepted = (tasks) => tasks.filter((task) => task.status === "complete").length;
   const cards = [
-    ["已验收", complete, "complete"],
-    ["总任务", TASKS.length, ""],
+    ["分类已验收", countAccepted(classification), "complete"],
+    ["相图已验收", countAccepted(phaseDiagram), "complete"],
+    ["分类总任务", classification.length, ""],
+    ["相图总任务", phaseDiagram.length, ""],
   ];
   get("stats").replaceChildren(...cards.map(([title, value, tone]) => {
     const card = element("div", "stat");
