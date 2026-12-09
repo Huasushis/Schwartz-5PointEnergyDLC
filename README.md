@@ -79,12 +79,19 @@ E_V(x_0,\ldots,x_4)=\sum_{0\le i\lt j\le4}V(r_{ij}^2).
 
 ## 独立重放验证
 
-安装 Git、Python 3.9 或更新版本与 Lean 的 Elan 工具链管理器。在一个新目录克隆仓库并检出固定的证明版本。仓库的 `lean-toolchain` 指定 Lean 4.36.0，`lake-manifest.json` 锁定 Mathlib 和其他依赖。若系统的 Python 命令为 `python3`，请相应替换下列命令中的 `python`。
+验证目标是三个闭合的 Lean 声明 `m3`、`m1`、`m2`。数值部分使用随源码发布的 14 包整数证书，对 15850 条弦序建立 B02 的接受定理与 B06 的覆盖定理。系统从这些证书重新构造 Lean 证明，验证者无需重新搜索证书。 [结项说明和完整类型](docs/结项说明.md)
+
+### 本机验证
+
+安装 Git、Python 3.9 或更新版本以及 Lean 的 Elan 工具链管理器。使用新的检出目录。`lean-toolchain` 指定 Lean 4.36.0，`lake-manifest.json` 锁定 Mathlib 和其他依赖。命令中的 `python` 可按系统替换为 `python3`。 [Elan 安装说明](https://lean-lang.org/install/)
+
+先把 `LEAN_NUM_THREADS` 设为 `1`。Linux、macOS 或 WSL 的 Bash 使用 `export LEAN_NUM_THREADS=1`，Windows PowerShell 使用 `$env:LEAN_NUM_THREADS = "1"`。随后在同一终端执行下面的命令。固定提交包含统一重放实现，便于记录和复核所用版本。
 
 ~~~sh
 git clone https://github.com/Phat-137/Schwartz-5PointEnergyDLC.git
 cd Schwartz-5PointEnergyDLC
-git checkout --detach b16602067b54889d656004d305b8718b846ad15f
+git checkout --detach 1768f358abda9f80e2e53729275e7fa3d5044e60
+git rev-parse HEAD
 lean --version
 lake exe cache get
 python scripts/verify_task.py --input-integrity
@@ -93,11 +100,27 @@ python scripts/verify_task.py M-1 --closed
 python scripts/verify_task.py M-2 --closed
 ~~~
 
-`--input-integrity` 核对候选表和 14 包证书的原始字节。随后，`--closed` 从 Lean 源码构建各定理及其依赖，核对声明的完整类型，并检查传递公理。验收脚本允许 Lean 的三项标准公理 `propext`、`Classical.choice` 和 `Quot.sound`。首次编译 M‑3 会连同 B02、B06 的证书证明一起构建，耗时取决于机器和缓存。三条命令在同一检出目录依次运行，可以复用已编译的依赖。 [验收脚本](scripts/verify_task.py) · [Lean 验收命令](FivePointMonotone/Verification/TaskAudit.lean)
+- `lake exe cache get` 下载锁定版本的 Mathlib 编译缓存。首次验收 M-3 会构建项目内的 B02、B06 及其他依赖。按顺序运行后两条命令可复用同一目录中的产物。
+- `--input-integrity` 核对候选表和 14 包原始字节。`--closed` 构建闭合定理、核对完整类型并检查传递公理。三条命令均需成功退出，并分别为 `FivePointMonotone.Solutions.Main.m3`、`.m1`、`.m2` 输出 `Verified task type and transitive axioms for …`。允许的公理为 `propext`、`Classical.choice`、`Quot.sound`。 [验收脚本](scripts/verify_task.py) · [Lean 审计命令](FivePointMonotone/Verification/TaskAudit.lean)
+- 单独核对数值证明时，可运行 `python scripts/verify_task.py B02 --closed` 和 `python scripts/verify_task.py B06 --closed`。`python scripts/verify_task.py B02 --data --batch 1` 可用作一个包的原生数据复核，完整定理验收由前面的 `--closed` 命令完成。
 
-复核时，在独立检出目录按上述顺序执行，并记录实际提交 SHA、Lean 版本、每条命令的退出状态和日志。要求三条定理命令均退出成功，且分别输出 `Verified task type and transitive axioms for …`，声明名应为 `FivePointMonotone.Solutions.Main.m3`、`FivePointMonotone.Solutions.Main.m1` 和 `FivePointMonotone.Solutions.Main.m2`。有步骤失败时，报告首个失败的命令及完整错误信息。
+### GitHub Actions 验证
 
-[结项说明](docs/结项说明.md)列出三个声明的完整类型、数学结论和已有的 GitHub Actions 验收链接。
+1. 将本仓库 fork 到自己的 GitHub 账号。打开 fork 的 **Actions**，按页面提示启用工作流。
+2. 选择 **Independent DLC verification**，点击 **Run workflow**，选择 fork 的 `main`。`parallel_jobs` 默认是 `7`，可选 `1`、`2`、`4`、`7`、`14`，表示最多同时使用的证书包 Runner 数。工作流按手动触发时选定的提交构建。 [独立验证工作流](.github/workflows/dlc-independent-verification.yml) · [GitHub 手动运行指南](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+3. 先核对证书字节和编译公共模块，再把 14 个包分派给独立 Runner。单个包在自己的 Runner 上顺序重放，使用一个 Lean 线程。汇总作业下载**本次运行**生成的产物，验证 B02、B06 和三个闭合主定理。独立验证依赖源码、仓库内的证书和 Mathlib 标准缓存。
+4. 运行完成后检查 **Verify packet 01** 至 **Verify packet 14**，以及 **Audit B02, B06, and the three closed theorems**。最终作业应记录五个声明的类型与传递公理均通过。若只有部分作业失败，可用 **Re-run failed jobs** 保留通过的作业产物。 [GitHub 重跑作业指南](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
+
+### 耗时、内存和并行设置
+
+| 口径 | 参考数据 |
+| --- | --- |
+| 本机完整冷验收 | 为首次构建预留数小时。统一优化前的一次干净云端复现完整通过三项主定理，总用时约 4 小时 57 分钟，可供估算。 [历史冷复现](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/actions/runs/47870797595) |
+| 统一版数值重放 | 共享依赖已编译时，14 包的单线程候选重放及包验收分别约 13–21 分钟，逐包耗时相加约 4 小时 16 分钟。这项统计包含 98 个几何模块和包入口。 [统一版计时产物](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/actions/runs/48231608838/artifacts/16255068409) |
+| 云端并行参考 | 上述基准以 7 个包并行，总计约 1 小时 43 分钟，含历史归档恢复、额外同机对照和 B02、B06 汇总。本页的新工作流还会从源码构建公共依赖和三个主定理，实际总用时以当次运行日志为准。 [统一版工作流记录](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/actions/runs/48231608838) |
+| 内存 | 统一版 98 个几何模块的单进程最高峰值 RSS 为 8.04 GiB，同机对照的最高值为 8.09 GiB。本机宜配备至少 16 GiB 内存，为操作系统、Lean 依赖与解包留出空间。公开 fork 使用的标准 `ubuntu-latest` Runner 配有 4 个 CPU 和 16 GB 内存。 [内存实测](https://github.com/Phat-137/Schwartz-5PointEnergyDLC/actions/runs/48231608838/artifacts/16255068409) · [GitHub Runner 规格](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#standard-github-hosted-runners-for-public-repositories) |
+
+并行优先分派到不同 Runner。同一台 16 GB Runner 每次只重放一个重型 Lean 模块。`parallel_jobs` 只控制并发 Runner 数，实际启动数量取决于账号并发额度和 GitHub 的排队情况。跑完后用构建日志里的 GNU `time` 记录核对各模块耗时和峰值 RSS。解包、下载和排队的时间另外看作业时间线。
 
 ## 项目归属
 

@@ -1,0 +1,167 @@
+name: Independent DLC verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      parallel_jobs:
+        description: Concurrent packet runners (one Lean replay at a time per runner)
+        type: choice
+        default: "7"
+        options: ["1", "2", "4", "7", "14"]
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NUM_THREADS: "1"
+
+jobs:
+  prepare:
+    name: Verify inputs and build the shared replay modules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - name: Check the pinned source and certificate bytes
+        run: |
+          git rev-parse HEAD
+          lean --version
+          free -h
+          df -h .
+          python3 scripts/verify_task.py --input-integrity
+      - name: Compile common proof and replay dependencies
+        run: |
+          /usr/bin/time -v lake build \
+            +FivePointMonotone.Solutions.Orders.B02.ReplayParameters \
+            +FivePointMonotone.B02Assembly \
+            +FivePointMonotone.Solutions.Orders.B02.Ordinary.Free03 \
+            +Bench.GeometryCases \
+            +Bench.PlaneReplay \
+            +Bench.StrongPlaneReplay \
+            +FivePointMonotone.Verification.TaskAudit
+          tar -czf "$RUNNER_TEMP/shared.tgz" -C .lake/build/lib lean
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-shared
+          path: ${{ runner.temp }}/shared.tgz
+
+  packets:
+    name: Verify packet ${{ matrix.packet }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel_jobs) }}
+      matrix:
+        packet: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]
+    env:
+      PACKET: ${{ matrix.packet }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-shared
+          path: ${{ runner.temp }}/shared
+      - name: Rebuild and audit the packet
+        run: |
+          mkdir -p .lake/build/lib
+          tar -xzf "$RUNNER_TEMP/shared/shared.tgz" -C .lake/build/lib
+          base=FivePointMonotone/Solutions/Orders/B02
+          for source in "$base/Plain/Batch$PACKET.lean" "$base"/Complete/P"$PACKET"G*.lean "$base/Complete/P$PACKET.lean"; do
+            echo "Compiling $source"
+            output=".lake/build/lib/lean/${source%.lean}.olean"
+            mkdir -p "$(dirname "$output")"
+            /usr/bin/time -v lake env lean -o "$output" "$source"
+          done
+          cat > "$RUNNER_TEMP/PacketAudit.lean" <<LEAN
+          import FivePointMonotone.Solutions.Orders.B02.Complete.P$PACKET
+          import FivePointMonotone.Verification.TaskAudit
+          open FivePointMonotone.OrderCertificate
+          def ExpectedPacket : Prop := ThreeFactorPacket batch${PACKET}Witnesses
+          #audit_task FivePointMonotone.Solutions.Orders.B02.Complete.packet$PACKET : ExpectedPacket
+          LEAN
+          lake env lean "$RUNNER_TEMP/PacketAudit.lean"
+      - name: Bundle this packet
+        run: |
+          cd .lake/build/lib
+          base=lean/FivePointMonotone/Solutions/Orders/B02
+          tar -czf "$RUNNER_TEMP/packet.tgz" \
+            "$base"/Plain/Batch"$PACKET".olean* \
+            "$base"/Complete/P"$PACKET"G*.olean* \
+            "$base"/Complete/P"$PACKET".olean*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-packet-${{ matrix.packet }}
+          path: ${{ runner.temp }}/packet.tgz
+
+  audit:
+    name: Audit B02, B06, and the three closed theorems
+    needs: packets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-shared
+          path: ${{ runner.temp }}/shared
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: independent-packet-*
+          path: ${{ runner.temp }}/packets
+      - name: Build the independent dependencies of the final theorems
+        run: |
+          /usr/bin/time -v lake build \
+            +FivePointMonotone.Verification.TaskAudit \
+            +FivePointMonotone.Solutions.Orders.B01 \
+            +FivePointMonotone.Solutions.Orders.B02.TwoChecks \
+            +FivePointMonotone.Solutions.Orders.B03 \
+            +FivePointMonotone.Solutions.Orders.B04 \
+            +FivePointMonotone.Solutions.Orders.B06.Index \
+            +FivePointMonotone.Solutions.Orders.B06.Conditional \
+            +FivePointMonotone.Solutions.Orders.B08 \
+            +FivePointMonotone.Solutions.Main.M3.Conditional \
+            +FivePointMonotone.Solutions.Foundation.F1 \
+            +FivePointMonotone.Solutions.Foundation.F3 \
+            +FivePointMonotone.Solutions.Foundation.F4 \
+            +FivePointMonotone.Solutions.Foundation.F9 \
+            +FivePointMonotone.Solutions.Foundation.F10 \
+            +FivePointMonotone.Solutions.Foundation.F13
+      - name: Restore the verified packets and check the original statements
+        run: |
+          tar --skip-old-files -xzf "$RUNNER_TEMP/shared/shared.tgz" -C .lake/build/lib
+          for packet in {01..14}; do
+            tar -xzf "$RUNNER_TEMP/packets/independent-packet-$packet/packet.tgz" -C .lake/build/lib
+          done
+          for module in Orders/B02/Complete/All Orders/B02 Orders/B06 Main/M3 Main/M1 Main/M2; do
+            path="FivePointMonotone/Solutions/$module"
+            mkdir -p ".lake/build/lib/lean/$(dirname "$path")"
+            /usr/bin/time -v lake env lean -o ".lake/build/lib/lean/$path.olean" "$path.lean"
+          done
+          cat > "$RUNNER_TEMP/IndependentAudit.lean" <<'LEAN'
+          import FivePointMonotone.Solutions.Main.M1
+          import FivePointMonotone.Solutions.Main.M2
+          import FivePointMonotone.Verification.TaskAudit
+          #audit_task FivePointMonotone.Solutions.Orders.b02 : FivePointMonotone.OrderCertificate.AllBatchesAccepted
+          #audit_task FivePointMonotone.Solutions.Orders.b06 : FivePointMonotone.OrderCertificate.CoverageComplete
+          #audit_task FivePointMonotone.Solutions.Main.m3 : FivePointMonotone.Main.HighMinimumReduction
+          #audit_task FivePointMonotone.Solutions.Main.m1 : FivePointMonotone.Main.FiniteIntervalClassification
+          #audit_task FivePointMonotone.Solutions.Main.m2 : FivePointMonotone.Main.PositiveHalfLineClassification
+          LEAN
+          lake env lean "$RUNNER_TEMP/IndependentAudit.lean"
